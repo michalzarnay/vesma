@@ -13,6 +13,7 @@ import { budovaUpdatesFromDocument } from '../../../utils/documentToBudova';
 import { getParagraf11, PARAGRAF_11_PLOCHA_M2 } from '../../../utils/paragraf11';
 import { jeSezonnaNevykurovana } from '../../../utils/sezonnaStavba';
 import { getStrechaOrientovanaPlochaLabel, getStrechaOrientovanaPlochaTooltip } from '../../../utils/roofOrientationText';
+import { ODKAZ_STRECHA_V_BUDOVACH, TOOLTIP_ODVOD_VODY_Z_BUDOVY } from '../../../utils/kdeSaZadava';
 import { computeBudovaEnPI } from '../../../utils/energyIndicators';
 import { maPocetSvietidiel, podielLED } from '../../../utils/lighting';
 import { jeNevyplneneNovePole } from '../../../utils/schemaVersion';
@@ -271,6 +272,7 @@ export function BudovaForm({ budova, onChange, arealAdresa, verziaRelacie }: Bud
 
       {/* Strecha */}
       <Section title="Strecha">
+        <p className="text-xs text-gray-500">{ODKAZ_STRECHA_V_BUDOVACH}</p>
         <SelectCard
           label="Typ strechy"
           options={ROOF_TYPES}
@@ -443,7 +445,7 @@ export function BudovaForm({ budova, onChange, arealAdresa, verziaRelacie }: Bud
         />
         <PercentageGroup
           title="Odvod vody z budovy"
-          tooltipText="Kam odteká dažďová voda zo strechy a okolia budovy? Rozdeľte 100%."
+          tooltipText={TOOLTIP_ODVOD_VODY_Z_BUDOVY}
           fields={[
             { key: 'budovaOdvodVodyKanalizacia', label: 'do kanalizácie' },
             { key: 'budovaOdvodVodyVodnyTok', label: 'do vodného toku' },

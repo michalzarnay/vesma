@@ -6,6 +6,7 @@ import { EntityTabBar } from '../ui/EntityTabBar';
 import { Tooltip } from '../ui/Tooltip';
 import { BudovaForm } from './shared/BudovaForm';
 import { InfoBlok } from '../ui/InfoBlok';
+import { NepovinnePoznamka } from './shared/NepovinnePoznamka';
 
 interface Step3Props {
   budovy: Budova[];
@@ -45,6 +46,8 @@ export function Step3_Budovy({ budovy, addBudova, updateBudova, removeBudova, ar
           </p>
         </div>
       </div>
+
+      <NepovinnePoznamka krok={3} />
 
       {/* Nápoveda k rozhodnutiu, kam zaradiť parcelu (pozri issue #37). */}
       <InfoBlok className="space-y-1">

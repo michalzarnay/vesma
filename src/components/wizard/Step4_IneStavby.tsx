@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useRozsah } from '../../hooks/useRozsah';
 import { MimoRozsahuPoznamka } from './shared/MimoRozsahuPoznamka';
+import { NepovinnePoznamka } from './shared/NepovinnePoznamka';
 import { mapujeVodu } from '../../utils/rozsahMapovania';
 import { Fence } from 'lucide-react';
 import { InaStavba } from '../../types/areal';
@@ -49,6 +50,8 @@ export function Step4_IneStavby({ ineStavby, addInaStavba, updateInaStavba, remo
       </div>
 
       {!mapujeVodu(rozsah) && <MimoRozsahuPoznamka oblast="voda" />}
+
+      <NepovinnePoznamka krok={4} />
 
       {/* Deliaca čiara voči kroku Budovy: základy v zemi. */}
       <div className="bg-blue-50 border border-blue-100 rounded-xl px-3 py-2 text-xs text-blue-700 flex items-start">
