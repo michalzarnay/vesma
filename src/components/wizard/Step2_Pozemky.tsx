@@ -6,6 +6,7 @@ import { EntityTabBar } from '../ui/EntityTabBar';
 import { PozemokForm } from './shared/PozemokForm';
 import { formatArea } from '../../utils/formatters';
 import { InfoBlok } from '../ui/InfoBlok';
+import { NepovinnePoznamka } from './shared/NepovinnePoznamka';
 
 interface Step2Props {
   pozemky: Pozemok[];
@@ -47,10 +48,7 @@ export function Step2_Pozemky({
         </div>
       </div>
 
-      <p className="text-xs text-gray-600">
-        Ak údaj nepoznáte, nechajte pole prázdne – netreba ho dohľadávať ani odhadovať na silu.
-        Stačia údaje, ktoré viete zistiť bez odbornej obhliadky.
-      </p>
+      <NepovinnePoznamka krok={2} />
 
       {/* Nápoveda k rozhodnutiu, kam zaradiť parcelu (pozri issue #37). */}
       <InfoBlok className="space-y-1">

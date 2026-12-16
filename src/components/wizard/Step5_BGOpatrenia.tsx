@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useRozsah } from '../../hooks/useRozsah';
 import { MimoRozsahuPoznamka } from './shared/MimoRozsahuPoznamka';
+import { NepovinnePoznamka } from './shared/NepovinnePoznamka';
 import { mapujeVodu } from '../../utils/rozsahMapovania';
 import { Leaf } from 'lucide-react';
 import { BGOpatrenie } from '../../types/areal';
@@ -47,6 +48,8 @@ export function Step5_BGOpatrenia({ bgOpatrenia, addBGOpatrenie, updateBGOpatren
       </div>
 
       {!mapujeVodu(rozsah) && <MimoRozsahuPoznamka oblast="voda" />}
+
+      <NepovinnePoznamka krok={5} />
 
       {bgOpatrenia.length === 0 ? (
         <div className="text-center py-8">
@@ -128,7 +131,7 @@ function BGOpatrenieForm({ opatrenie, onChange }: { opatrenie: BGOpatrenie; onCh
         label="V akej hĺbke je hladina podzemnej vody"
         value={opatrenie.hladinaPodzemnejVody}
         onChange={(v) => onChange({ hladinaPodzemnejVody: v })}
-        placeholder="napr. 5 m"
+        placeholder="napr. 5 m – ak neviete, nechajte prázdne"
       />
       <NumberInput
         label="Vzdialenosť najbližšieho vodného toku"

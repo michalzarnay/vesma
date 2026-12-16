@@ -10,6 +10,9 @@ import { ParsedDocument } from '../../../utils/pdfParser';
 import { mapujeEnergiu, mapujeVodu } from '../../../utils/rozsahMapovania';
 import { useRozsah } from '../../../hooks/useRozsah';
 import { InfoBlok } from '../../ui/InfoBlok';
+import {
+  ODKAZ_NADRZE_V_POZEMKOCH, ODKAZ_STRECHA_V_POZEMKOCH, TOOLTIP_ODVOD_POZEMKU_DO_NADRZE,
+} from '../../../utils/kdeSaZadava';
 
 interface PozemokFormProps {
   pozemok: Pozemok;
@@ -105,7 +108,7 @@ export function PozemokForm({ pozemok, onChange }: PozemokFormProps) {
           { key: 'odvodVodyZrazkovaKanalizacia', label: 'delená zrážková kanalizácia', tooltipText: 'Samostatná kanalizácia len pre dažďovú vodu.' },
           { key: 'odvodVodyVodnyTok', label: 'do vodného toku', tooltipText: 'Priamo do potoka, rieky alebo vodnej plochy.' },
           { key: 'odvodVodyVsakovanie', label: 'cielené vsakovanie', tooltipText: 'Cielene vsakovaním – napr. do priehlbne, dažďovej záhrady.' },
-          { key: 'odvodVodyRetencnaNadrzou', label: 'do retenčnej nádrže', tooltipText: 'Voda zo striech alebo plôch sa zachytáva v zásobníku (napr. podzemná betónová nádrž, plastový kontajner) a neskôr využíva na závlahu alebo úžitkovú vodu.' },
+          { key: 'odvodVodyRetencnaNadrzou', label: 'do retenčnej nádrže', tooltipText: TOOLTIP_ODVOD_POZEMKU_DO_NADRZE },
           { key: 'odvodVodyNerieseny', label: 'neriešený', tooltipText: 'Odvod vody nie je riešený – voda voľne steká po povrchu.' },
         ]}
         values={{
@@ -309,7 +312,7 @@ export function PozemokForm({ pozemok, onChange }: PozemokFormProps) {
               onChange={(v) => onChange({ dazdovaZahradaHlbka: v })} unit="cm" />
             <NumberInput label="Odvodnená plocha strechy" value={pozemok.dazdovaZahradaPlochaStrechy}
               onChange={(v) => onChange({ dazdovaZahradaPlochaStrechy: v })} unit="m²"
-              tooltipText="Plocha strechy, z ktorej voda odteká do dažďovej záhrady." />
+              tooltipText="Plocha strechy budovy alebo inej stavby, z ktorej voda odteká do dažďovej záhrady." />
             <NumberInput label="Odvodnená plocha terénu" value={pozemok.dazdovaZahradaPlochaTerenu}
               onChange={(v) => onChange({ dazdovaZahradaPlochaTerenu: v })} unit="m²"
               tooltipText="Plocha terénu, z ktorej voda odteká do dažďovej záhrady." />
@@ -340,6 +343,7 @@ export function PozemokForm({ pozemok, onChange }: PozemokFormProps) {
         {/* Nádrže */}
         <div className="space-y-3 border border-gray-100 rounded-xl p-3">
           <h4 className="text-xs font-semibold text-gray-700">Nádrže na dažďovú vodu</h4>
+          <p className="text-xs text-gray-500">{ODKAZ_NADRZE_V_POZEMKOCH}</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <NumberInput label="Nadzemné nádrže – objem" value={pozemok.nadzemneNadobyObjem}
               onChange={(v) => onChange({ nadzemneNadobyObjem: v })} unit="m³"
@@ -353,7 +357,7 @@ export function PozemokForm({ pozemok, onChange }: PozemokFormProps) {
           <TextInput label="Spôsob využitia vody z nádob" value={pozemok.sposobVyuzitiaVody}
             onChange={(v) => onChange({ sposobVyuzitiaVody: v })}
             placeholder="napr. polievanie, sekundárny okruh" />
-          <SelectCard label="Kapacita nádrží postačuje na zachytenie zrážok zo strechy?"
+          <SelectCard label="Kapacita nádrží postačuje na zachytenie zrážok zo striech budov?"
             options={YES_NO} value={pozemok.kapacitaNadrzSebahodnotenie}
             onChange={(v) => onChange({ kapacitaNadrzSebahodnotenie: v as 0 | 1 })} />
         </div>
@@ -361,6 +365,7 @@ export function PozemokForm({ pozemok, onChange }: PozemokFormProps) {
         {/* Zelená strecha na pozemkoch */}
         <div className="space-y-3 border border-gray-100 rounded-xl p-3">
           <h4 className="text-xs font-semibold text-gray-700">Vegetačná strecha na doplnkových stavbách na pozemku (napr. prístrešok, altánok a pod.)</h4>
+          <p className="text-xs text-gray-500">{ODKAZ_STRECHA_V_POZEMKOCH}</p>
           <NumberInput label="Celková plocha" value={pozemok.zelenaStrechaPlocha}
             onChange={(v) => onChange({ zelenaStrechaPlocha: v })} unit="m²" tooltipKey="zelenaStrechaDef" />
           <ConditionalSection title="Rozdelenie podľa typu" show={pozemok.zelenaStrechaPlocha > 0}>
